@@ -112,7 +112,7 @@
     }
     .trust-inner {
       max-width: 1180px; margin: 0 auto;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px;
+      display: grid; grid-template-columns: 1.3fr 1.05fr 1fr; gap: 12px 28px;
     }
     .trust-inner strong { color: var(--gold-light); }
 
@@ -383,6 +383,7 @@
       .brand img { height: 28px; }
       .nav-cta { padding: 8px 12px; font-size: 12px; }
       .floating-cta { display: none; }
+      .trust-inner { grid-template-columns: 1fr; }
       .grid-4, .process-grid, .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item img { height: 210px; }
       .client-card { min-height: 0; }
