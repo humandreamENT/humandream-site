@@ -138,8 +138,9 @@
     .mv-card {
       border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
       padding: 30px 26px; background: rgba(255,255,255,0.03);
-      display: flex; flex-direction: column;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
+    .mv-arrow { display: block; text-align: right; color: rgba(216,180,114,0.55); font-size: 22px; margin-top: 22px; }
     .mv-card .mv-label {
       font-size: 13px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold-light);
       margin-bottom: 16px; display: block;
@@ -626,10 +627,12 @@
         <div class="mv-card">
           <span class="mv-label">MISSION <em>미션</em></span>
           <p>정교한 기획과 빈틈없는 실행으로 브랜드의 가치를 가장 빛나는 무대로 증명합니다.</p>
+          <span class="mv-arrow">↘</span>
         </div>
         <div class="mv-card">
           <span class="mv-label">VISION <em>비전</em></span>
           <p>고객의 메시지를 완벽한 현장으로 구현하는 토털 이벤트 솔루션 파트너</p>
+          <span class="mv-arrow">↘</span>
         </div>
         <div class="mv-card mv-values">
           <span class="mv-label">VALUE <em>핵심가치</em></span>
@@ -946,6 +949,20 @@
           <div class="gallery-cap">
             <strong>중구 치매안심센터 행사 기획 · 진행</strong>
             <span>지역 어르신 초청 행사 · 무대·음향 세팅 및 진행 총괄</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="corporate" onclick="openLightbox(this)">
+          <img src="assets/gimpo-counseling.jpg" alt="김포시 청소년 진로상담 컨설팅 부스" />
+          <div class="gallery-cap">
+            <strong>김포시 청소년 진로상담 컨설팅</strong>
+            <span>체육관 상담 부스 · 파티션 · 테이블 세팅 및 현장 운영</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-cat="corporate" onclick="openLightbox(this)">
+          <img src="assets/memorial.jpg" alt="재향 경우회 현충원 참배 기획 운영" />
+          <div class="gallery-cap">
+            <strong>재향 경우회 현충원 참배</strong>
+            <span>참배 의전 · 헌화·분향 동선 · 식순 기획 및 운영</span>
           </div>
         </div>
       </div>
