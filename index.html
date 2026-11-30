@@ -364,7 +364,8 @@
     }
 
     @media (max-width: 960px) {
-      .hero-inner, .grid-4, .process-grid, .gallery-grid, .grid-2, .contact-box, .about-grid, .scale-grid { grid-template-columns: 1fr; }
+      .hero-inner, .grid-2, .contact-box, .about-grid, .scale-grid { grid-template-columns: 1fr; }
+      .grid-4, .process-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       nav a:not(.nav-cta) { display: none; }
       .hero { padding: 126px 20px 80px; }
       section { padding: 68px 20px; }
@@ -377,6 +378,8 @@
 
     @media (max-width: 600px) {
       .equip-grid, .client-grid { grid-template-columns: 1fr; }
+      .grid-4, .process-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 210px; }
       .client-card { min-height: 0; }
       .hero-stats { gap: 6px; }
       .about-table th { width: 96px; font-size: 13px; }
