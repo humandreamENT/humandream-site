@@ -313,15 +313,19 @@
     .why-list strong { color: var(--text-main); }
 
     /* Client references */
-    .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
     .client-card {
-      border: 1px solid var(--border-light); border-radius: 12px;
-      padding: 22px 20px; background: var(--white); min-height: 140px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 130px; padding: 26px 22px;
+      background: var(--white); border: 1px solid var(--border-light);
+      border-radius: 14px;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
     }
-    .client-cat { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; }
-    .client-card strong { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-    .client-card .desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.55; }
+    .client-card:hover {
+      transform: translateY(-3px); border-color: #d9d4c8;
+      box-shadow: 0 12px 26px rgba(20,23,28,0.07);
+    }
+    .client-card img { width: auto; height: auto; max-width: 100%; max-height: 54px; }
 
     /* Contact */
     .contact-box {
@@ -377,7 +381,7 @@
     }
 
     @media (max-width: 600px) {
-      .equip-grid, .client-grid { grid-template-columns: 1fr; }
+      .equip-grid { grid-template-columns: 1fr; }
       .nav-inner { padding: 10px 16px; }
       .brand { font-size: 13px; gap: 8px; }
       .brand img { height: 28px; }
@@ -385,7 +389,8 @@
       .floating-cta { display: none; }
       .grid-4, .process-grid, .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item img { height: 210px; }
-      .client-card { min-height: 0; }
+      .client-card { min-height: 92px; padding: 18px 14px; }
+      .client-card img { max-height: 42px; }
       .hero-stats { gap: 6px; }
       .about-table th { width: 96px; font-size: 13px; }
       .about-table th, .about-table td { padding: 12px 14px; }
@@ -1026,48 +1031,16 @@
       <div class="sec-head">
         <div class="sec-label">CLIENT REFERENCES</div>
         <h2 class="sec-title">함께해 온 클라이언트</h2>
-        <p class="sec-desc">지자체·공공기관·기업·방송사까지, 한 번의 행사로 끝나지 않고 다음 행사로 이어지는 관계를 만들어 왔습니다.</p>
       </div>
       <div class="client-grid">
-        <div class="client-card">
-          <span class="client-cat">청소년 재단</span>
-          <strong>김포시청소년재단</strong>
-          <span class="desc">진로교육박람회 이벤트존 기획·운영</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">청소년 수련관</span>
-          <strong>김포중봉청소년수련관</strong>
-          <span class="desc">맞춤형 1:1 진학컨설팅 박람회 부스·동선 총괄</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">지방자치단체</span>
-          <strong>김포시</strong>
-          <span class="desc">청소년 진로상담 컨설팅 기획·운영</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">지방자치단체</span>
-          <strong>고양시</strong>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">사회복지관</span>
-          <strong>양재종합사회복지관</strong>
-          <span class="desc">감동나눔예술제 · 기념식 행사 진행</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">방송사</span>
-          <strong>SBS</strong>
-          <span class="desc">두시탈출 컬투쇼 DJ 김태균 섭외 협력사 · 컬투쇼 사전 MC·사회자 배정</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">경찰기관</span>
-          <strong>서울경찰청</strong>
-          <span class="desc">전·의경회와 협력하여 경찰청 행사를 수년간 수행했습니다.</span>
-        </div>
-        <div class="client-card">
-          <span class="client-cat">청년 네트워크</span>
-          <strong>강북구 청년네트워크</strong>
-          <span class="desc">행사 운영 및 기획</span>
-        </div>
+        <div class="client-card"><img src="assets/clients/gimpo-foundation.png" alt="김포시청소년재단 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/jongbong.png" alt="김포중봉청소년수련관 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/gimpo-city.png" alt="김포시 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/goyang.png" alt="고양시 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/yangjae.png" alt="양재종합사회복지관 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/sbs.png" alt="SBS 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/seoul-police.png" alt="서울경찰청 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/gangbuk.png" alt="강북구 청년네트워크 로고" loading="lazy" /></div>
       </div>
     </div>
   </section>
