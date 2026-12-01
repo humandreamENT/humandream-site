@@ -313,7 +313,7 @@
     .why-list strong { color: var(--text-main); }
 
     /* Client references */
-    .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+    .client-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: stretch; }
     .client-card {
       display: flex; align-items: center; justify-content: center;
       min-height: 130px; padding: 26px 22px;
@@ -326,6 +326,7 @@
       box-shadow: 0 12px 26px rgba(20,23,28,0.07);
     }
     .client-card img { width: auto; height: auto; max-width: 100%; max-height: 54px; }
+    .client-card img.logo-tall { max-height: 66px; }
 
     /* Contact */
     .contact-box {
@@ -362,7 +363,8 @@
     }
 
     @media (max-width: 1024px) {
-      .equip-grid, .client-grid { grid-template-columns: repeat(2, 1fr); }
+      .equip-grid { grid-template-columns: repeat(2, 1fr); }
+      .client-grid { grid-template-columns: repeat(3, 1fr); }
       .mv-grid { grid-template-columns: 1fr; }
       .director-grid { grid-template-columns: 240px 1fr; gap: 40px; }
     }
@@ -389,8 +391,11 @@
       .floating-cta { display: none; }
       .grid-4, .process-grid, .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item img { height: 210px; }
+      .client-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .client-card { min-height: 92px; padding: 18px 14px; }
       .client-card img { max-height: 42px; }
+      .client-card img.logo-tall { max-height: 50px; }
+      .client-grid .client-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; }
       .hero-stats { gap: 6px; }
       .about-table th { width: 96px; font-size: 13px; }
       .about-table th, .about-table td { padding: 12px 14px; }
@@ -1037,9 +1042,16 @@
         <div class="client-card"><img src="assets/clients/jongbong.png" alt="김포중봉청소년수련관 로고" loading="lazy" /></div>
         <div class="client-card"><img src="assets/clients/gimpo-city.png" alt="김포시 로고" loading="lazy" /></div>
         <div class="client-card"><img src="assets/clients/goyang.png" alt="고양시 로고" loading="lazy" /></div>
-        <div class="client-card"><img src="assets/clients/yangjae.png" alt="양재종합사회복지관 로고" loading="lazy" /></div>
-        <div class="client-card"><img src="assets/clients/sbs.png" alt="SBS 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/paju.png" alt="파주시 로고" loading="lazy" class="logo-tall" /></div>
+        <div class="client-card"><img src="assets/clients/seoul.png" alt="서울특별시 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/seocho.png" alt="서초구 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/gwanak.png" alt="관악구 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/dongjak.png" alt="동작구 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/dongdaemun.png" alt="동대문구 로고" loading="lazy" /></div>
         <div class="client-card"><img src="assets/clients/seoul-police.png" alt="서울경찰청 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/sbs.png" alt="SBS 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/mbcplus.png" alt="MBC플러스 로고" loading="lazy" /></div>
+        <div class="client-card"><img src="assets/clients/yangjae.png" alt="양재종합사회복지관 로고" loading="lazy" /></div>
         <div class="client-card"><img src="assets/clients/gangbuk.png" alt="강북구 청년네트워크 로고" loading="lazy" /></div>
       </div>
     </div>
