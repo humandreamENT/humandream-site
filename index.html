@@ -275,8 +275,24 @@
     .faq-item {
       background: var(--white); border: 1px solid var(--border-light); border-radius: 12px; padding: 18px 22px;
     }
-    .faq-item summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--text-sub); }
+    .faq-item summary {
+      font-weight: 700; font-size: 15px; cursor: pointer; list-style: none;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::before {
+      content: 'Q'; flex: 0 0 auto;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--gold); color: #14171c; font-size: 12px; font-weight: 900;
+    }
+    .faq-item summary::after {
+      content: '+'; margin-left: auto; flex: 0 0 auto;
+      color: var(--gold); font-size: 19px; font-weight: 700; line-height: 1;
+    }
+    .faq-item[open] summary::after { content: '\2212'; }
+    .faq-q { flex: 1 1 auto; }
+    .faq-item p { margin-top: 10px; font-size: 14px; color: var(--text-sub); padding-left: 36px; }
 
     /* Floating CTA */
     .floating-cta {
@@ -526,7 +542,7 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@type": ["EntertainmentBusiness", "LocalBusiness", "ProfessionalService"],
   "@id": "https://humandream.kr/#localbusiness",
   "name": "휴먼드림엔터테인먼트",
   "url": "https://humandream.kr/",
@@ -543,16 +559,114 @@
     "addressRegion": "서울특별시",
     "addressCountry": "KR"
   },
-  "areaServed": {
-    "@type": "Country",
-    "name": "대한민국"
-  },
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "서울특별시" },
+    { "@type": "AdministrativeArea", "name": "경기도" },
+    { "@type": "AdministrativeArea", "name": "인천광역시" },
+    { "@type": "Country", "name": "대한민국" }
+  ],
+  "knowsAbout": [
+    "기업 송년회",
+    "성과공유회",
+    "체육대회 · 팀빌딩",
+    "토크쇼 · 컨퍼런스",
+    "지역 축제 · 공연",
+    "행사 MC 섭외",
+    "무대 · 음향 · 조명 시스템"
+  ],
   "parentOrganization": { "@id": "https://humandream.kr/#organization" },
+  "founder": { "@id": "https://humandream.kr/#mc-banseok" },
+  "employee": { "@id": "https://humandream.kr/#mc-banseok" },
   "foundingDate": "2021-09",
   "sameAs": [
     "https://blog.naver.com/humandream-entertain",
     "https://www.instagram.com/mc.banseok/",
     "https://www.youtube.com/@%EC%97%A0%EC%94%A8%EB%B0%98%EC%84%9D"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://humandream.kr/#mc-banseok",
+  "name": "MC반석",
+  "alternateName": ["반석", "MC 반석"],
+  "jobTitle": "행사 전문 MC · 휴먼드림엔터테인먼트 대표",
+  "description": "15년 차 행사 전문 MC. SBS '두시탈출 컬투쇼' 사전MC, 2025년 오은영 토크쇼, 2024년 김미경 토크콘서트를 진행했고, 기업 송년회·성과공유회·체육대회와 지자체 축제, 결혼식 사회까지 폭넓게 진행합니다.",
+  "url": "https://humandream.kr/#director",
+  "mainEntityOfPage": "https://humandream.kr/",
+  "image": "https://humandream.kr/assets/director-banseok.png",
+  "telephone": "+82-10-9303-1692",
+  "worksFor": { "@id": "https://humandream.kr/#organization" },
+  "hasOccupation": {
+    "@type": "Occupation",
+    "name": "행사 진행자(MC)",
+    "occupationalCategory": "행사 · 이벤트 진행",
+    "skills": "기업 송년회·성과공유회·체육대회 진행, 토크쇼·토크콘서트 진행, 지자체 축제·결혼식 사회, 큐시트 구성과 현장 총괄"
+  },
+  "knowsAbout": [
+    "기업행사 MC",
+    "송년회 · 성과공유회 진행",
+    "토크쇼 · 토크콘서트 진행",
+    "체육대회 · 레크리에이션 진행",
+    "결혼식 사회"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/mc.banseok/",
+    "https://www.youtube.com/@%EC%97%A0%EC%94%A8%EB%B0%98%EC%84%9D"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://humandream.kr/#faq",
+  "url": "https://humandream.kr/#faq",
+  "isPartOf": { "@id": "https://humandream.kr/#website" },
+  "about": { "@id": "https://humandream.kr/#organization" },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기업 송년회·성과공유회·체육대회 MC는 어떻게 섭외하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "행사 일시·장소·참석 인원과 예산만 알려주시면 진행 가능 여부와 프로그램 구성안, 항목별 견적서를 보내드립니다. 홈페이지 문의 폼이나 대표전화 010-9303-1692로 연락 주시면 상담 → 기획안·견적 → 큐시트 확정 → 리허설 → 본행사 5단계로 진행하며, 상담과 견적은 무료입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MC반석은 어떤 경력과 레퍼런스가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "15년 차 행사 전문 MC로 SBS '두시탈출 컬투쇼' 사전MC, 2025년 오은영 토크쇼, 2024년 김미경 토크콘서트를 진행했습니다. 휴먼드림엔터테인먼트는 SK머티리얼즈·관악구 성과공유회, 바이오노트 창립 20주년 기념식, 대전 호텔 ICC 민관협력사업 성과공유대회를 기획·진행했고, 지자체 축제와 체육대회, 결혼식 사회까지 맡고 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음향·조명·LED·무대 장비도 패키지로 함께 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 라인어레이 스피커·무선 마이크 등 음향, 무빙라이트·LED 조명, 대형 LED 스크린·빔프로젝터, 트러스 무대와 에어아치, 축포·특수효과까지 자체 보유·운영하며 행사 규모와 실내·야외 환경에 맞춰 원스톱 패키지로 세팅해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금계산서 발급과 전국 출장 진행이 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자(사업자등록번호 837-10-01958)로 전자세금계산서, 견적서, 사업자등록증, 통장사본 등 기관 제출용 서류를 즉시 발급해 드립니다. 서울·수도권은 물론 대전 호텔 ICC, 지방 연수원·리조트·지자체 축제까지 전국 출장 기획·진행이 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "행사 예산이 정해져 있는데 맞춤 구성도 해주시나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예산 범위를 알려주시면 불필요한 거품을 빼고 행사 목적에 가장 효과가 큰 프로그램과 시스템으로 최적화한 견적안을 제안해 드립니다."
+      }
+    }
   ]
 }
   </script>
@@ -753,10 +867,10 @@
         <div>
           <div class="sec-label">DIRECTOR</div>
           <h2 class="sec-title">대표가 직접 기획하고,<br />대표가 직접 무대를 지킵니다</h2>
-          <p class="sec-desc">행사 기획 15년. 관공서·기업 행사를 다수 총괄기획하며 쌓은 현장 장악력으로, 상담부터 본행사 종료까지 한 사람이 책임지고 끝까지 챙깁니다.</p>
-          <div class="dir-name">반석 <span>대표 기획이사</span></div>
+          <p class="sec-desc">행사 기획 15년. 관공서·기업 행사를 다수 총괄기획하며 쌓은 현장 장악력으로, 상담부터 본행사 종료까지 한 사람이 책임지고 끝까지 챙깁니다.</p>          <div class="dir-name">반석 <span>대표 기획이사</span></div>
           <ul class="dir-list">
             <li><strong>행사 기획 15년 경력</strong>기업 송년회·성과공유회, 체육대회, 지자체 축제, 토크쇼까지 폭넓은 행사를 기획·연출해 왔습니다.</li>
+            <li><strong>행사 전문 MC 15년</strong>SBS '두시탈출 컬투쇼' 사전MC, 2025년 오은영 토크쇼, 2024년 김미경 토크콘서트, SK머티리얼즈·관악구 성과공유회 무대를 직접 진행했습니다.</li>
             <li><strong>관공서 행사 다수 총괄기획</strong>지자체·공공기관 행사를 다수 총괄기획하며 행정 절차와 의전에 맞는 진행을 익혔습니다.</li>
             <li><strong>기획 · 섭외 · 진행 원스톱</strong>큐시트 설계, 아티스트·사회자 섭외, 현장 리허설과 본행사 진행까지 직접 디렉팅합니다.</li>
           </ul>
@@ -1058,20 +1172,24 @@
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>Q. 음향·조명·LED·무대 설치까지 한 번에 진행 가능한가요? <span>+</span></summary>
-          <p>네. 행사 규모와 실내·야외 환경에 맞춰 음향(라인어레이 포함), 조명, LED 스크린, 트러스 무대, 에어아치, 부스 설치까지 원스톱 패키지로 기획·운영해 드립니다.</p>
+          <summary><span class="faq-q">기업 송년회·성과공유회·체육대회 MC는 어떻게 섭외하나요?</span></summary>
+          <p>행사 일시·장소·참석 인원과 예산만 알려주시면 진행 가능 여부와 프로그램 구성안, 항목별 견적서를 보내드립니다. 홈페이지 문의 폼이나 대표전화 010-9303-1692로 연락 주시면 상담 → 기획안·견적 → 큐시트 확정 → 리허설 → 본행사 5단계로 진행하며, 상담과 견적은 무료입니다.</p>
         </details>
         <details class="faq-item">
-          <summary>Q. 관공서 · 기업 비교견적서, 세금계산서 등 행정 서류 발급이 되나요? <span>+</span></summary>
-          <p>일반과세자(837-10-01958)로 등록되어 있어 전자세금계산서, 견적서, 사업자등록증, 통장사본 등 기관 제출용 서류를 요청 즉시 발급해 드립니다.</p>
+          <summary><span class="faq-q">MC반석은 어떤 경력과 레퍼런스가 있나요?</span></summary>
+          <p>15년 차 행사 전문 MC로 SBS '두시탈출 컬투쇼' 사전MC, 2025년 오은영 토크쇼, 2024년 김미경 토크콘서트를 진행했습니다. 휴먼드림엔터테인먼트는 SK머티리얼즈·관악구 성과공유회, 바이오노트 창립 20주년 기념식, 대전 호텔 ICC 민관협력사업 성과공유대회를 기획·진행했고, 지자체 축제와 체육대회, 결혼식 사회까지 맡고 있습니다.</p>
         </details>
         <details class="faq-item">
-          <summary>Q. 수도권 외 지방 행사도 출장 진행이 가능한가요? <span>+</span></summary>
-          <p>네, 서울·수도권은 물론 대전 호텔 ICC, 전국 각지 기업 연수원·리조트·지자체 축제까지 전국 출장 기획 및 진행이 가능합니다.</p>
+          <summary><span class="faq-q">음향·조명·LED·무대 장비도 패키지로 함께 가능한가요?</span></summary>
+          <p>네. 라인어레이 스피커·무선 마이크 등 음향, 무빙라이트·LED 조명, 대형 LED 스크린·빔프로젝터, 트러스 무대와 에어아치, 축포·특수효과까지 자체 보유·운영하며 행사 규모와 실내·야외 환경에 맞춰 원스톱 패키지로 세팅해 드립니다.</p>
         </details>
         <details class="faq-item">
-          <summary>Q. 행사 예산이 정해져 있는데 맞춤 구성도 해주시나요? <span>+</span></summary>
-          <p>예산 범위를 알려주시면 불필요한 거품을 빼고 행사 목적에 가장 효과가 큰 프로그램과 시스템으로 최적화된 견적안을 제안해 드립니다.</p>
+          <summary><span class="faq-q">세금계산서 발급과 전국 출장 진행이 가능한가요?</span></summary>
+          <p>일반과세자(사업자등록번호 837-10-01958)로 전자세금계산서, 견적서, 사업자등록증, 통장사본 등 기관 제출용 서류를 즉시 발급해 드립니다. 서울·수도권은 물론 대전 호텔 ICC, 지방 연수원·리조트·지자체 축제까지 전국 출장 기획·진행이 가능합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">행사 예산이 정해져 있는데 맞춤 구성도 해주시나요?</span></summary>
+          <p>예산 범위를 알려주시면 불필요한 거품을 빼고 행사 목적에 가장 효과가 큰 프로그램과 시스템으로 최적화한 견적안을 제안해 드립니다.</p>
         </details>
       </div>
     </div>
